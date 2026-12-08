@@ -1,25 +1,17 @@
 #include <Arduino.h>
-
-#define PHOTORESISTOR_RIGHT A0
-#define PHOTORESISTOR_LEFT A1
+#include "config.h"
+#include "sensors.h"
 
 unsigned long prevTime = 0; //initializing a global variable to use in the loop
 
-typedef struct{
-    int right;
-    int left;
-} LightReadings;
-
-LightReadings readPhotoresistors();
-
 void setup() {
-    Serial.begin(9600);
+    Serial.begin(SERIAL_BAUD_RATE);
 }
 
 void loop() {
     unsigned long currTime = millis();
 
-    if(currTime - prevTime >= 200){ //read every 200 ms
+    if(currTime - prevTime >= READ_INTERVAL_MS){ //read every READ_INTERVAL_MS ms
         prevTime = currTime;
 
         LightReadings lightData = readPhotoresistors();
@@ -30,13 +22,4 @@ void loop() {
         Serial.println(lightData.right);
     }
 
-}
-
-
-LightReadings readPhotoresistors(){
-    LightReadings lightData;
-    lightData.left = analogRead(PHOTORESISTOR_LEFT);
-    lightData.right = analogRead(PHOTORESISTOR_RIGHT);
-
-    return lightData;
 }
