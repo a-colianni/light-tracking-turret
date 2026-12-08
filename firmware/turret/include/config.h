@@ -1,0 +1,16 @@
+#pragma once
+
+#include <Arduino.h>
+
+// pin numbers
+#define PHOTORESISTOR_RIGHT A0
+#define PHOTORESISTOR_LEFT A1
+#define SERVO_CONTROL_PIN 9
+
+#define SERIAL_BAUD_RATE 9600
+#define READ_INTERVAL_MS 200
+#define SERVO_TEST_INTERVAL_MS 500
+
+#define SERVO_MIN_ANGLE 15
+#define SERVO_MAX_ANGLE 165
+#define SERVO_CENTER_ANGLE 90

@@ -1,26 +1,23 @@
 #include <Arduino.h>
+#include "config.h"
+#include "sensors.h"
+#include "turret_servo.h"
 
-#define PHOTORESISTOR_RIGHT A0
-#define PHOTORESISTOR_LEFT A1
-
-unsigned long prevTime = 0; //initializing a global variable to use in the loop
-
-typedef struct{
-    int right;
-    int left;
-} LightReadings;
-
-LightReadings readPhotoresistors();
+unsigned long prevSamplingTime = 0; //initializing a global variable to use in the loop
+unsigned long prevServoTestTime = 0;
+int testIndex = 0;
 
 void setup() {
-    Serial.begin(9600);
+    Serial.begin(SERIAL_BAUD_RATE);
+
+    initServo(); //initializing the servo motor
 }
 
 void loop() {
     unsigned long currTime = millis();
 
-    if(currTime - prevTime >= 200){ //read every 200 ms
-        prevTime = currTime;
+    if(currTime - prevSamplingTime >= READ_INTERVAL_MS){ //read every READ_INTERVAL_MS ms
+        prevSamplingTime = currTime;
 
         LightReadings lightData = readPhotoresistors();
 
@@ -30,13 +27,14 @@ void loop() {
         Serial.println(lightData.right);
     }
 
-}
+    static const int nTestAngles = 5;
+    static const int testAngles[nTestAngles] = {50, 80, 5, 175, 200};
 
+    if(currTime - prevServoTestTime >= SERVO_TEST_INTERVAL_MS){
+        prevServoTestTime = currTime;
 
-LightReadings readPhotoresistors(){
-    LightReadings lightData;
-    lightData.left = analogRead(PHOTORESISTOR_LEFT);
-    lightData.right = analogRead(PHOTORESISTOR_RIGHT);
+        setServoAngle(testAngles[testIndex]);
+        testIndex = (testIndex + 1) % nTestAngles;
+    }
 
-    return lightData;
 }
