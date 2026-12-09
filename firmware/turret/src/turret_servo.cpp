@@ -13,3 +13,10 @@ void initServo(){
 void setServoAngle(int angle){
     turretServo.write(constrain(angle, SERVO_MIN_ANGLE, SERVO_MAX_ANGLE)); //set the angle checking it fits in the correct boundaries
 }
+
+void servoCompensateError(int lightError){
+
+    int correction = (int) (lightError * KP);
+
+    setServoAngle(turretServo.read() + correction);
+}

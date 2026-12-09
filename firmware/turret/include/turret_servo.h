@@ -4,3 +4,4 @@
 
 void initServo();
 void setServoAngle(int angle);
+void servoCompensateError(int lightError);

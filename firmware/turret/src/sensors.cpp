@@ -9,3 +9,8 @@ LightReadings readPhotoresistors(){
 
     return lightData;
 }
+
+int getLightError(LightReadings data){
+    int e = data.right - data.left;
+    return (abs(e) > LIGHT_ERROR_GUARDBAND) ? e : 0;
+}

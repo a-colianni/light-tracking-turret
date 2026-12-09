@@ -8,3 +8,5 @@ typedef struct{
 } LightReadings;
 
 LightReadings readPhotoresistors();
+
+int getLightError(LightReadings data);

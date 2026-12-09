@@ -4,8 +4,6 @@
 #include "turret_servo.h"
 
 unsigned long prevSamplingTime = 0; //initializing a global variable to use in the loop
-unsigned long prevServoTestTime = 0;
-int testIndex = 0;
 
 void setup() {
     Serial.begin(SERIAL_BAUD_RATE);
@@ -21,20 +19,14 @@ void loop() {
 
         LightReadings lightData = readPhotoresistors();
 
-        Serial.print("\nLeft: ");
-        Serial.println(lightData.left);
-        Serial.print("Right: ");
-        Serial.println(lightData.right);
-    }
+        int error = getLightError(lightData);
 
-    static const int nTestAngles = 5;
-    static const int testAngles[nTestAngles] = {50, 80, 5, 175, 200};
+        Serial.print("\nError: ");
+        Serial.println(error);
 
-    if(currTime - prevServoTestTime >= SERVO_TEST_INTERVAL_MS){
-        prevServoTestTime = currTime;
-
-        setServoAngle(testAngles[testIndex]);
-        testIndex = (testIndex + 1) % nTestAngles;
+        if(error){
+            servoCompensateError(error);
+        }
     }
 
 }
