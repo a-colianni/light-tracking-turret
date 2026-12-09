@@ -1,4 +1,4 @@
-# Ckised-Loop Light-Tracking Turret
+# Closed-Loop Light-Tracking Turret
 
 An Arduino Uno project implementing a closed-loop light-tracking turret.
 The system uses two photoresistors (LDRs) in a differential voltage-divider configuration to detect light direction and a servo motor (SG90) to align the turret with the light source.
