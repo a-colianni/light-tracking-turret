@@ -2,8 +2,10 @@
 #include <Arduino.h>
 #include <Servo.h>
 #include "config.h"
+#include "PIDController.h"
 
 static Servo turretServo; //private global variable
+static PIDController servoController(KP, KI, KD, MAX_INTEGRAL);
 
 void initServo(){
     turretServo.attach(SERVO_CONTROL_PIN);
@@ -15,8 +17,5 @@ void setServoAngle(int angle){
 }
 
 void servoCompensateError(int lightError){
-
-    int correction = (int) (lightError * KP);
-
-    setServoAngle(turretServo.read() + correction);
+    setServoAngle(turretServo.read() + servoController.calculateCorrection(lightError));
 }

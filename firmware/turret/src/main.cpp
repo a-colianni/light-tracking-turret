@@ -24,9 +24,7 @@ void loop() {
         Serial.print("\nError: ");
         Serial.println(error);
 
-        if(error){
-            servoCompensateError(error);
-        }
+        servoCompensateError(error);
     }
 
 }

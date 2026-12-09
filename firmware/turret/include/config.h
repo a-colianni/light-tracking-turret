@@ -15,4 +15,8 @@
 #define SERVO_CENTER_ANGLE 90
 
 #define LIGHT_ERROR_GUARDBAND 15
+
 #define KP 0.05 // Proportional gain. It is the term that multiplies the light error in order to map it into an angle degree error
+#define KD 0.01 //Derivative gain
+#define KI 0.005 //Integral gain
+#define MAX_INTEGRAL 100.0
