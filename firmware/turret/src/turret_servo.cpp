@@ -19,3 +19,12 @@ void setServoAngle(int angle){
 void servoCompensateError(int lightError){
     setServoAngle(turretServo.read() + servoController.calculateCorrection(lightError));
 }
+
+void servoFollowJoystick(int xJoystickValue){
+    int offset = xJoystickValue - 512; //centering the zero at 512 (value of x when the joystick is not touched). Therefore range from -512 to 511 (before this operation it was from 0 to 1023).
+
+    if(abs(offset) > JOYSTICK_DEADBAND){ //deadband to avoid drifting
+        int correction = map(offset, -512, 511, -5, 5); //max 5° every cycle of the loop
+        setServoAngle(turretServo.read() + correction);
+    }
+}
