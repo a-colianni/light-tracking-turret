@@ -18,7 +18,7 @@ The system uses two photoresistors (LDRs) in a differential voltage-divider conf
 | Left Photoresistor (LDR) | `A0` | Voltage divider with 10 kΩ resistor to GND |
 | Right Photoresistor (LDR) | `A1` | Voltage divider with 10 kΩ resistor to GND |
 | SG90 Servo Motor (Signal) | `D9` | Software-constrained to 15°-165°; powered via 5V and GND |
-| Analog Joystick (X-Axis / `VRx`) | `A5` | Analog input (`0`-`1023`, centered at ~`512`) |
+| Analog Joystick (X-Axis / `VRx`) | `A2` | Analog input (`0`-`1023`, centered at ~`512`) |
 | Analog Joystick (Button / `SW`) | `D2` | Configured as `INPUT_PULLUP` (active low) |
 
 ## Wiring & Schematic
