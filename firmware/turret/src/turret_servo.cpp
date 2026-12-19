@@ -9,15 +9,15 @@ static PIDController servoController(KP, KI, KD, MAX_INTEGRAL);
 
 void initServo(){
     turretServo.attach(SERVO_CONTROL_PIN);
-    setServoAngle(SERVO_CENTER_ANGLE);
+    servoSetAngle(SERVO_CENTER_ANGLE);
 }
 
-void setServoAngle(int angle){
+void servoSetAngle(int angle){
     turretServo.write(constrain(angle, SERVO_MIN_ANGLE, SERVO_MAX_ANGLE)); //set the angle checking it fits in the correct boundaries
 }
 
 void servoCompensateError(int lightError){
-    setServoAngle(turretServo.read() + servoController.calculateCorrection(lightError));
+    servoSetAngle(turretServo.read() + servoController.calculateCorrection(lightError));
 }
 
 void servoFollowJoystick(int xJoystickValue){
@@ -25,6 +25,10 @@ void servoFollowJoystick(int xJoystickValue){
 
     if(abs(offset) > JOYSTICK_DEADBAND){ //deadband to avoid drifting
         int correction = map(offset, -512, 511, -5, 5); //max 5° every cycle of the loop
-        setServoAngle(turretServo.read() + correction);
+        servoSetAngle(turretServo.read() + correction);
     }
+}
+
+int servoGetAngle(){
+    return turretServo.read();
 }
